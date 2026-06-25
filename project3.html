@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Categories</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+h1{
+margin-top:50px;
+}
+
+.card{
+display:inline-block;
+padding:20px;
+margin:20px;
+background:white;
+border-radius:15px;
+cursor:pointer;
+transition:.5s;
+}
+
+.card:hover{
+transform:scale(1.1);
+}
+
+img{
+width:150px;
+}
+
+</style>
+
+<script>
+
+function selectCategory(cat){
+localStorage.setItem("category",cat);
+window.location="quiz.html";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>Select Category</h1>
+
+<div class="card" onclick="selectCategory('HTML')">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732212.png">
+<h2>HTML</h2>
+</div>
+
+<div class="card" onclick="selectCategory('CSS')">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732190.png">
+<h2>CSS</h2>
+</div>
+
+<div class="card" onclick="selectCategory('JavaScript')">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png">
+<h2>JavaScript</h2>
+</div>
+
+<div class="card" onclick="selectCategory('GK')">
+<img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png">
+<h2>General Knowledge</h2>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Quiz</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+text-align:center;
+color:white;
+}
+
+.quizbox{
+background:white;
+color:black;
+width:600px;
+margin:auto;
+margin-top:50px;
+padding:30px;
+border-radius:15px;
+animation:fade 1s;
+}
+
+.option{
+display:block;
+background:#eee;
+margin:10px;
+padding:10px;
+cursor:pointer;
+border-radius:10px;
+}
+
+.correct{
+background:green !important;
+color:white;
+}
+
+.wrong{
+background:red !important;
+color:white;
+}
+
+#timer{
+font-size:25px;
+color:red;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Quiz Time</h1>
+
+<div id="timer">15</div>
+
+<div class="quizbox">
+
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+</div>
+
+<script>
+
+let questions=[
+
+{
+q:"HTML stands for?",
+o:["Hyper Text Markup Language",
+"High Text Language",
+"Home Tool Markup Language",
+"Hyper Tool Language"],
+a:0
+},
+
+{
+q:"Which CSS property changes text color?",
+o:["font-size","color","background","margin"],
+a:1
+},
+
+{
+q:"JavaScript is a?",
+o:["Programming Language",
+"Database",
+"Browser",
+"Server"],
+a:0
+},
+
+{
+q:"Capital of India?",
+o:["Delhi","Mumbai","Kochi","Chennai"],
+a:0
+},
+
+{
+q:"Which tag creates hyperlink?",
+o:["img","a","p","div"],
+a:1
+}
+
+];
+
+let current=0;
+let score=0;
+let time=15;
+let interval;
+
+function loadQuestion(){
+
+document.getElementById("question").innerHTML=
+questions[current].q;
+
+let options="";
+
+questions[current].o.forEach((opt,index)=>{
+
+options+=`
+<div class="option"
+onclick="checkAnswer(this,${index})">
+${opt}
+</div>
+`;
+
+});
+
+document.getElementById("options").innerHTML=
+options;
+
+startTimer();
+}
+
+function startTimer(){
+
+time=15;
+
+document.getElementById("timer").innerHTML=time;
+
+clearInterval(interval);
+
+interval=setInterval(()=>{
+
+time--;
+
+document.getElementById("timer").innerHTML=time;
+
+if(time==0){
+
+clearInterval(interval);
+nextQuestion();
+
+}
+
+},1000);
+
+}
+
+function checkAnswer(element,index){
+
+clearInterval(interval);
+
+if(index==questions[current].a){
+
+element.classList.add("correct");
+score++;
+
+}
+else{
+
+element.classList.add("wrong");
+
+}
+
+setTimeout(nextQuestion,1000);
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current<questions.length){
+
+loadQuestion();
+
+}
+else{
+
+localStorage.setItem("score",score);
+window.location="result.html";
+
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

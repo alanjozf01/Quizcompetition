@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Result</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:linear-gradient(45deg,#00c853,#64dd17);
+color:white;
+padding-top:100px;
+}
+
+.result{
+background:white;
+color:black;
+width:500px;
+margin:auto;
+padding:30px;
+border-radius:15px;
+animation:bounce 1s;
+}
+
+button{
+padding:10px 20px;
+background:blue;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+@keyframes bounce{
+0%{transform:scale(0);}
+100%{transform:scale(1);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="result">
+
+<h1>Quiz Completed</h1>
+
+<img src="https://cdn-icons-png.flaticon.com/512/2278/2278992.png"
+width="150">
+
+<h2 id="score"></h2>
+
+<button onclick="restart()">
+Play Again
+</button>
+
+</div>
+
+<script>
+
+let score=localStorage.getItem("score");
+
+document.getElementById("score").innerHTML=
+"Your Score : "+score+" / 5";
+
+function restart(){
+window.location="category.html";
+}
+
+</script>
+
+</body>
+</html>

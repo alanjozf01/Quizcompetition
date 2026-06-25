@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(45deg,#4facfe,#00f2fe);
+text-align:center;
+padding-top:100px;
+}
+
+.card{
+background:white;
+width:400px;
+margin:auto;
+padding:30px;
+border-radius:15px;
+animation:slide 1s;
+}
+
+button{
+padding:10px 20px;
+background:green;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+@keyframes slide{
+from{transform:translateY(-100px);}
+to{transform:translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Welcome</h1>
+
+<h2 id="user"></h2>
+
+<img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png"
+width="150">
+
+<br><br>
+
+<button onclick="startQuiz()">Start Quiz</button>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+document.getElementById("user").innerHTML=
+localStorage.getItem("username");
+
+function startQuiz(){
+window.location="category.html";
+}
+
+function logout(){
+localStorage.clear();
+window.location="index.html";
+}
+
+</script>
+
+</body>
+</html>
